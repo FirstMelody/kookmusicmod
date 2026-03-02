@@ -1,0 +1,12 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="kookmusic"
+version="1.0.0"
+displayName="Kook Music Bot Integration"
+authors="Melody"
+description="""
+Connects with Kookmusicbot
+"""
