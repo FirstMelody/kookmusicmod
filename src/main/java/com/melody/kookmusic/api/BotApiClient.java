@@ -13,7 +13,9 @@ import java.util.List;
 import com.melody.kookmusic.Config;
 
 public class BotApiClient {
-    private static final HttpClient client = HttpClient.newHttpClient();
+    private static final HttpClient client = HttpClient.newBuilder()
+            .connectTimeout(java.time.Duration.ofSeconds(30))
+            .build();
     private static final Gson gson = new Gson();
 
     private static String getApiBase() {

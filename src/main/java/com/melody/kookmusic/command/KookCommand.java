@@ -125,14 +125,14 @@ public class KookCommand {
                                         source.sendSystemMessage(Component.literal("⏹ 当前没有正在播放的歌曲").withStyle(ChatFormatting.GRAY));
                                     }
                                     
-                                    if (res.queue != null && res.queue.size() > 1) {
+                                    if (res.queue != null && res.queue.size() > 0) {
                                         source.sendSystemMessage(Component.literal("🎶 播放队列:").withStyle(ChatFormatting.AQUA));
-                                        for (int i = 1; i < Math.min(11, res.queue.size()); i++) {
+                                        for (int i = 0; i < Math.min(10, res.queue.size()); i++) {
                                             BotApiClient.QueueItem item = res.queue.get(i);
-                                            source.sendSystemMessage(Component.literal(i + ". " + item.title + " - " + item.artist).withStyle(ChatFormatting.WHITE));
+                                            source.sendSystemMessage(Component.literal((i + 1) + ". " + item.title + " - " + item.artist).withStyle(ChatFormatting.WHITE));
                                         }
-                                        if (res.queue.size() > 11) {
-                                            source.sendSystemMessage(Component.literal("... (还有 " + (res.queue.size() - 11) + " 首歌曲)").withStyle(ChatFormatting.GRAY));
+                                        if (res.queue.size() > 10) {
+                                            source.sendSystemMessage(Component.literal("... (还有 " + (res.queue.size() - 10) + " 首歌曲)").withStyle(ChatFormatting.GRAY));
                                         }
                                     } else {
                                         source.sendSystemMessage(Component.literal("队列中没有后续歌曲").withStyle(ChatFormatting.GRAY));

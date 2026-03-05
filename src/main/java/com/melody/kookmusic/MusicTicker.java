@@ -149,18 +149,18 @@ public class MusicTicker {
             header = Component.literal("\n▶ 正在播放: " + newSong.title + " - " + newSong.artist + "\n")
                     .withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD);
 
-            if (res.queue != null && res.queue.size() > 1) {
+            if (res.queue != null && res.queue.size() > 0) {
                 StringBuilder footerBuilder = new StringBuilder();
                 footerBuilder.append("\n§7接下来的歌曲:§r\n");
-                for (int i = 1; i < Math.min(6, res.queue.size()); i++) {
+                for (int i = 0; i < Math.min(5, res.queue.size()); i++) {
                     BotApiClient.QueueItem item = res.queue.get(i);
-                    footerBuilder.append("§e").append(i).append(".§r ").append(item.title).append(" - ").append(item.artist);
-                    if (i < Math.min(6, res.queue.size()) - 1) {
+                    footerBuilder.append("§e").append(i + 1).append(".§r ").append(item.title).append(" - ").append(item.artist);
+                    if (i < Math.min(5, res.queue.size()) - 1) {
                         footerBuilder.append("\n");
                     }
                 }
-                if (res.queue.size() > 6) {
-                    footerBuilder.append("\n§8... (还有 ").append(res.queue.size() - 6).append(" 首歌曲)§r");
+                if (res.queue.size() > 5) {
+                    footerBuilder.append("\n§8... (还有 ").append(res.queue.size() - 5).append(" 首歌曲)§r");
                 }
                 footerBuilder.append("\n");
                 footer = Component.literal(footerBuilder.toString());
