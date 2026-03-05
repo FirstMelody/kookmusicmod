@@ -1,6 +1,6 @@
 # 🎮 KookMusicMod
 
-Minecraft **NeoForge 1.21.1** 服务端 Mod，与 [KookMusicBot](../kookmusicbot) 配合使用。  
+Minecraft **NeoForge 1.21.1** 服务端 Mod，与 [KookMusicBot](https://github.com/FirstMelody/kookmusicbot) 配合使用。  
 在游戏内搜索并点播网易云音乐歌曲，切歌、查看播放队列，并在 Action Bar 实时显示歌词。
 
 ---
@@ -142,7 +142,7 @@ src/main/java/com/melody/kookmusic/
 
 ## 🔗 相关项目
 
-- **[KookMusicBot](../kookmusicbot)** — Kook 音乐机器人本体，提供 WebUI 与游戏 API
+- **[KookMusicBot](https://github.com/FirstMelody/kookmusicbot)** — Kook 音乐机器人本体，提供 WebUI 与游戏 API
 - **[NeoForge](https://neoforged.net/)** — Minecraft 模组 Loader
 
 ---
