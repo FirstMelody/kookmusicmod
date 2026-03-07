@@ -84,7 +84,7 @@ public class KookCommand {
                                     String playerName = source.getPlayer().getScoreboardName();
                                     net.minecraft.server.MinecraftServer server = source.getServer();
                                     
-                                    BotApiClient.play(song.id).whenComplete((res, err) -> {
+                                    BotApiClient.play(song).whenComplete((res, err) -> {
                                         if (err != null) {
                                             source.sendSystemMessage(Component.literal("播放失败: " + err.getMessage()).withStyle(ChatFormatting.RED));
                                         } else {
@@ -170,6 +170,50 @@ public class KookCommand {
                                 }
                                 return 1;
                             })
+                        )
+                )
+                .then(Commands.literal("qq")
+                        .then(Commands.argument("keyword", StringArgumentType.greedyString())
+                                .executes(context -> {
+                                    CommandSourceStack source = context.getSource();
+                                    String keyword = StringArgumentType.getString(context, "keyword");
+
+                                    if (source.getPlayer() == null) {
+                                        source.sendSystemMessage(Component.literal("只能由玩家执行!").withStyle(ChatFormatting.RED));
+                                        return 0;
+                                    }
+
+                                    UUID playerId = source.getPlayer().getUUID();
+                                    source.sendSystemMessage(Component.literal("正在 QQ音乐 搜索: " + keyword).withStyle(ChatFormatting.YELLOW));
+
+                                    BotApiClient.searchQQ(keyword).whenComplete((res, err) -> {
+                                        if (err != null || res.results == null || res.results.isEmpty()) {
+                                            String msg = err != null ? err.getMessage() : "未找到匹配的歌曲";
+                                            source.sendSystemMessage(Component.literal("搜索失败或无结果: " + msg).withStyle(ChatFormatting.RED));
+                                        } else {
+                                            searchCache.put(playerId, res.results);
+                                            source.sendSystemMessage(Component.literal("🔍 QQ音乐 搜索结果: " + keyword).withStyle(ChatFormatting.GREEN));
+                                            
+                                            for (int i = 0; i < Math.min(10, res.results.size()); i++) {
+                                                BotApiClient.Song song = res.results.get(i);
+                                                int index = i + 1;
+                                                
+                                                MutableComponent selectBtn = Component.literal("[选择此项]")
+                                                        .withStyle(Style.EMPTY
+                                                                .withColor(ChatFormatting.GREEN)
+                                                                .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/kook select " + index))
+                                                        );
+                                                        
+                                                MutableComponent line = Component.literal(index + ". " + song.name + " - " + song.artist + " ")
+                                                        .withStyle(ChatFormatting.WHITE)
+                                                        .append(selectBtn);
+                                                        
+                                                source.sendSystemMessage(line);
+                                            }
+                                        }
+                                    });
+                                    return 1;
+                                })
                         )
                 )
                 .then(Commands.argument("keyword", StringArgumentType.greedyString())

@@ -33,8 +33,29 @@ public class BotApiClient {
                 });
     }
 
-    public static CompletableFuture<PlayResponse> play(long songId) {
-        String json = gson.toJson(Map.of("song_id", songId));
+    public static CompletableFuture<SearchResponse> searchQQ(String keyword) {
+        String json = gson.toJson(Map.of("keyword", keyword));
+        return sendRequest(getApiBase() + "/api/qqmusic/search", HttpRequest.BodyPublishers.ofString(json))
+                .thenApply(response -> {
+                    if (response.statusCode() == 200) {
+                        SearchResponse res = gson.fromJson(response.body(), SearchResponse.class);
+                        if (res != null && res.results != null) {
+                            for (Song song : res.results) {
+                                song.source = "qqmusic";
+                            }
+                        }
+                        return res;
+                    }
+                    throw new RuntimeException("QQ Music Search failed (HTTP " + response.statusCode() + "): " + response.body());
+                });
+    }
+
+    public static CompletableFuture<PlayResponse> play(Song song) {
+        String json = gson.toJson(Map.of(
+            "song_id", song.id,
+            "source", song.source != null ? song.source : "netease",
+            "mid", song.mid != null ? song.mid : ""
+        ));
         return sendRequest(getApiBase() + "/api/minecraft/play", HttpRequest.BodyPublishers.ofString(json))
                 .thenApply(response -> {
                     if (response.statusCode() == 200) {
@@ -120,10 +141,12 @@ public class BotApiClient {
 
     public static class Song {
         public long id;
+        public String mid;
         public String name;
         public String artist;
         public String alias;
         public long duration_ms;
+        public String source = "netease";
     }
 
     public static class PlayResponse {
